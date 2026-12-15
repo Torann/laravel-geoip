@@ -89,6 +89,11 @@ return [
             'key' => env('INTERNETDATA_API_KEY'),
         ],
 
+        'ip2location' => [
+            'class' => \Torann\GeoIP\Services\IP2LocationIo::class,
+            'key' => env('IP2LOCATION_IO_API_KEY'),
+        ],
+
     ],
 
     /*
