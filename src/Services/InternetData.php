@@ -4,6 +4,7 @@ namespace Torann\GeoIP\Services;
 
 use Exception;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
 use Torann\GeoIP\Support\HttpClient;
 
 /**
@@ -59,12 +60,15 @@ class InternetData extends AbstractService
 
         $json = json_decode($data[0], true);
 
+        // An ISO 3166-2 code, "US-CA": state holds its last part, as with the other services
+        $regionCode = Arr::get($json, 'location.region_code');
+
         return $this->hydrate([
             'ip' => $ip,
             'iso_code' => Arr::get($json, 'location.country'),
             'country' => Arr::get($json, 'location.country_name'),
             'city' => Arr::get($json, 'location.city'),
-            'state' => Arr::get($json, 'location.region_code'),
+            'state' => $regionCode ? Str::after($regionCode, '-') : null,
             'state_name' => Arr::get($json, 'location.region'),
             'postal_code' => Arr::get($json, 'location.postal_code'),
             'lat' => Arr::get($json, 'location.latitude'),
