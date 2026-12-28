@@ -41,6 +41,22 @@ class InternetDataTest extends TestCase
     /**
      * @test
      */
+    public function shouldReturnTheStateWithoutItsCountry()
+    {
+        $service = $this->getService(json_encode([
+            'ip' => '8.8.8.8',
+            'location' => ['country' => 'US', 'region' => 'California', 'region_code' => 'US-CA'],
+        ]));
+
+        $location = $service->locate('8.8.8.8');
+
+        $this->assertSame('CA', $location->state);
+        $this->assertSame('California', $location->state_name);
+    }
+
+    /**
+     * @test
+     */
     public function shouldThrowOnFailedRequest()
     {
         $service = $this->getService(null, 'Could not resolve host');
